@@ -1,0 +1,49 @@
+---
+layout: default
+title: Início
+---
+<section class="hero">
+  <h1>Encontre o imóvel ideal para você</h1>
+  <p>As melhores oportunidades de compra e locação com atendimento personalizado.</p>
+  <div class="barra-filtro">
+    <select id="filtro-finalidade">
+      <option value="">Venda ou Aluguel</option>
+      <option value="Venda">Comprar</option>
+      <option value="Aluguel">Alugar</option>
+    </select>
+    <select id="filtro-tipo">
+      <option value="">Todos os tipos</option>
+      <option value="Apartamento">Apartamento</option>
+      <option value="Casa">Casa</option>
+      <option value="Cobertura">Cobertura</option>
+      <option value="Comercial">Comercial</option>
+    </select>
+    <input type="text" id="filtro-bairro" placeholder="Digite o bairro...">
+    <button type="button" onclick="filtrarImoveis()">Buscar</button>
+  </div>
+</section>
+<section class="vitrine">
+  <h2>Imóveis Disponíveis ({{ site.imoveis.size }})</h2>
+  <div class="grid-imoveis" id="lista-imoveis">
+    {% for imovel in site.imoveis %}
+      {% include card-imovel.html %}
+    {% endfor %}
+  </div>
+</section>
+<script>
+function filtrarImoveis() {
+  const finalidade = document.getElementById('filtro-finalidade').value.toLowerCase();
+  const tipo = document.getElementById('filtro-tipo').value.toLowerCase();
+  const bairro = document.getElementById('filtro-bairro').value.toLowerCase();
+  const cards = document.querySelectorAll('.card-imovel');
+  cards.forEach(card => {
+    const cFinalidade = card.dataset.finalidade.toLowerCase();
+    const cTipo = card.dataset.tipo.toLowerCase();
+    const cBairro = card.dataset.bairro.toLowerCase();
+    const matchFinalidade = !finalidade || cFinalidade === finalidade;
+    const matchTipo = !tipo || cTipo === tipo;
+    const matchBairro = !bairro || cBairro.includes(bairro);
+    card.style.display = (matchFinalidade && matchTipo && matchBairro) ? 'flex' : 'none';
+  });
+}
+</script>

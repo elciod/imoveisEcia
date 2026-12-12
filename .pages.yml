@@ -1,0 +1,105 @@
+media:
+  input: assets/img
+  output: /assets/img
+
+content:
+  - name: imoveis
+    label: Imóveis (Venda e Aluguel)
+    path: _imoveis
+    type: collection
+    view:
+      fields: [codigo, titulo, finalidade, bairro, preco]
+    fields:
+      - name: layout
+        label: Layout
+        type: string
+        hidden: true
+        default: imovel
+      - name: codigo
+        label: Código do Imóvel (ex: IMV-110)
+        type: string
+        required: true
+      - name: titulo
+        label: Título do Anúncio
+        type: string
+        required: true
+      - name: finalidade
+        label: Finalidade
+        type: select
+        options:
+          values: [Venda, Aluguel]
+        required: true
+      - name: tipo
+        label: Tipo de Imóvel
+        type: select
+        options:
+          values: [Apartamento, Casa, Cobertura, Comercial, Terreno]
+        required: true
+      - name: bairro
+        label: Bairro
+        type: string
+        required: true
+      - name: preco
+        label: Valor (ex: R$ 450.000 ou R$ 2.500 / mês)
+        type: string
+        required: true
+      - name: quartos
+        label: Quartos
+        type: number
+        default: 2
+      - name: banheiros
+        label: Banheiros
+        type: number
+        default: 1
+      - name: vagas
+        label: Vagas de Garagem
+        type: number
+        default: 1
+      - name: area
+        label: Área (m²)
+        type: number
+        default: 60
+      - name: foto_capa
+        label: Foto Principal
+        type: image
+        required: true
+      - name: body
+        label: Descrição Completa
+        type: rich-text
+
+  - name: config
+    label: Dados da Imobiliária (White-Label)
+    path: _config.yml
+    type: file
+    fields:
+      - name: title
+        label: Título do Site
+        type: string
+      - name: description
+        label: Descrição SEO
+        type: string
+      - name: imobiliaria
+        label: Informações da Imobiliária
+        type: object
+        fields:
+          - name: nome
+            label: Nome da Imobiliária
+            type: string
+          - name: creci
+            label: CRECI
+            type: string
+          - name: whatsapp
+            label: WhatsApp (apenas números com 55 e DDD)
+            type: string
+          - name: telefone
+            label: Telefone de Exibição
+            type: string
+          - name: email
+            label: E-mail
+            type: string
+          - name: endereco
+            label: Endereço Completo
+            type: string
+          - name: cor_principal
+            label: Cor Principal (Hexadecimal, ex: #1e3a8a)
+            type: string

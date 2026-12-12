@@ -1,0 +1,20 @@
+<article class="card-imovel" data-finalidade="{{ imovel.finalidade }}" data-tipo="{{ imovel.tipo }}" data-bairro="{{ imovel.bairro }}">
+  <div class="card-imagem">
+    <span class="badge">{{ imovel.finalidade }}</span>
+    <img src="{{ imovel.foto_capa | relative_url }}" alt="{{ imovel.titulo }}">
+  </div>
+  <div class="card-conteudo">
+    <small>{{ imovel.tipo }} • {{ imovel.bairro }} (Cód. {{ imovel.codigo }})</small>
+    <h3><a href="{{ imovel.url | relative_url }}">{{ imovel.titulo }}</a></h3>
+    <p class="preco">{{ imovel.preco }}</p>
+    <ul class="detalhes-lista">
+      <li>🛏️ {{ imovel.quartos }} quartos</li>
+      <li>🚗 {{ imovel.vagas }} vagas</li>
+      <li>📐 {{ imovel.area }}m²</li>
+    </ul>
+    <div class="card-acoes">
+      <a href="{{ imovel.url | relative_url }}" class="btn-detalhes">Ver detalhes</a>
+      <a href="https://wa.me{{ site.imobiliaria.whatsapp }}?text=Olá! Tenho interesse no imóvel {{ imovel.codigo }} ({{ imovel.titulo }})" target="_blank" class="btn-whatsapp">WhatsApp</a>
+    </div>
+  </div>
+</article>

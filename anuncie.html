@@ -1,0 +1,29 @@
+---
+layout: default
+title: Anuncie seu Imóvel
+---
+<section class="pagina-simples">
+  <h1>Quer vender ou alugar seu imóvel?</h1>
+  <p>Cadastre os dados básicos abaixo e nossa equipe entrará em contato para avaliação.</p>
+  <form class="form-captacao" onsubmit="enviarWhatsApp(event)">
+    <input type="text" id="nome" placeholder="Seu nome" required>
+    <input type="text" id="tipo" placeholder="Tipo de imóvel (Ex: Casa, Apartamento)" required>
+    <input type="text" id="bairro" placeholder="Bairro do imóvel" required>
+    <select id="objetivo">
+      <option value="Venda">Quero Vender</option>
+      <option value="Aluguel">Quero Alugar</option>
+    </select>
+    <button type="submit" class="btn-whatsapp-grande">Enviar pelo WhatsApp</button>
+  </form>
+</section>
+<script>
+function enviarWhatsApp(e) {
+  e.preventDefault();
+  const nome = document.getElementById('nome').value;
+  const tipo = document.getElementById('tipo').value;
+  const bairro = document.getElementById('bairro').value;
+  const objetivo = document.getElementById('objetivo').value;
+  const texto = Olá! Meu nome é ${nome} e gostaria de anunciar um imóvel (${tipo}) no bairro ${bairro} para ${objetivo}.;
+  window.open(https://wa.me{{ site.imobiliaria.whatsapp }}?text=${encodeURIComponent(texto)}, '_blank');
+}
+</script>

@@ -1,0 +1,39 @@
+---
+layout: default
+---
+<article class="pagina-imovel">
+  <a href="{{ '/' | relative_url }}" class="voltar">&larr; Voltar para vitrine</a>
+  <div class="imovel-topo">
+    <div>
+      <span class="badge">{{ page.finalidade }}</span>
+      <span class="codigo">Cód. {{ page.codigo }}</span>
+      <h1>{{ page.titulo }}</h1>
+      <p class="localizacao">📍 {{ page.bairro }} • {{ page.tipo }}</p>
+    </div>
+    <div class="preco-box">
+      <small>Valor</small>
+      <p class="preco-grande">{{ page.preco }}</p>
+    </div>
+  </div>
+  <div class="galeria">
+    <img src="{{ page.foto_capa | relative_url }}" alt="{{ page.titulo }}" class="foto-principal">
+  </div>
+  <div class="imovel-grid">
+    <div class="imovel-descricao">
+      <h2>Sobre este imóvel</h2>
+      <div class="ficha-tecnica">
+        <span>🛏️ <strong>{{ page.quartos }}</strong> Quartos</span>
+        <span>🚿 <strong>{{ page.banheiros }}</strong> Banheiros</span>
+        <span>🚗 <strong>{{ page.vagas }}</strong> Vagas</span>
+        <span>📐 <strong>{{ page.area }}m²</strong> Área</span>
+      </div>
+      <div class="texto-descricao">{{ content }}</div>
+    </div>
+    <aside class="contato-corretor">
+      <h3>Gostou deste imóvel?</h3>
+      <p>Fale agora com um corretor da <strong>{{ site.imobiliaria.nome }}</strong> e agende uma visita.</p>
+      <a href="https://wa.me{{ site.imobiliaria.whatsapp }}?text=Olá! Tenho interesse no imóvel {{ page.codigo }} ({{ page.titulo }}) que vi no site." target="_blank" class="btn-whatsapp-grande">Chamar no WhatsApp</a>
+      <p class="tel-info">Ou ligue: {{ site.imobiliaria.telefone }}</p>
+    </aside>
+  </div>
+</article>

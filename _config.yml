@@ -1,0 +1,18 @@
+title: "Imóveis & Cia"
+description: "Compra, venda e aluguel de imóveis com segurança e agilidade."
+baseurl: "/imoveisEcia"
+url: ""
+
+imobiliaria:
+  nome: "Imóveis & Cia"
+  creci: "CRECI-J 12345"
+  whatsapp: "5571999999999"
+  telefone: "(71) 99999-9999"
+  email: "contato@imoveisecia.com.br"
+  endereco: "Av. Tancredo Neves, 1000 - Caminho das Árvores, Salvador - BA"
+  cor_principal: "#1e3a8a"
+
+collections:
+  imoveis:
+    output: true
+    permalink: /imoveis/:name/
